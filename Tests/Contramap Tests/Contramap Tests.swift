@@ -1,4 +1,5 @@
 import Contramap
+import Contramap_Test_Support
 import Testing
 
 enum `Contramap Tests` {}
@@ -31,6 +32,49 @@ extension `Contramap Tests` {
                 return copy source
             }
             #expect(throws: Failure.rejected) { try projection(0) }
+        }
+    }
+}
+
+extension `Contramap Tests` {
+    @Suite struct Laws {
+        private struct Owned: ~Copyable { let value: Int }
+        private enum Failure: Swift.Error, Equatable { case rejected }
+
+        private static func checked(_ source: borrowing Int) throws(Failure) -> Int {
+            guard source > 0 else { throw .rejected }
+            return source * 2
+        }
+
+        @Test func `every call runs the projection again`() {
+            let owned = Contramap<Owned, Owned, Never>.Laws.recomputation(
+                { (source: borrowing Owned) in Owned(value: source.value) },
+                on: Owned(value: 1)
+            )
+            #expect(owned)
+            let values = [1, 2, 3]
+            let scoped = Contramap<Span<Int>, Int, Never>.Laws.recomputation(
+                { (source: borrowing Span<Int>) in source.count },
+                on: values.span
+            )
+            #expect(scoped)
+            let succeeding = Contramap<Int, Int, Failure>.Laws.recomputation(Self.checked, on: 1)
+            #expect(succeeding)
+            let failing = Contramap<Int, Int, Failure>.Laws.recomputation(Self.checked, on: 0)
+            #expect(failing)
+        }
+
+        @Test func `a call returns what the projection returns`() {
+            let succeeding = Contramap<Int, Int, Failure>.Laws.agreement(Self.checked, on: 4)
+            #expect(succeeding)
+            let failing = Contramap<Int, Int, Failure>.Laws.agreement(Self.checked, on: -1)
+            #expect(failing)
+            let values = [5, 6]
+            let scoped = Contramap<Span<Int>, Int, Never>.Laws.agreement(
+                { (source: borrowing Span<Int>) in source[0] },
+                on: values.span
+            )
+            #expect(scoped)
         }
     }
 }

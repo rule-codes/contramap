@@ -1,3 +1,4 @@
+@frozen
 public struct Contramap<
     Source: ~Copyable & ~Escapable,
     Target: ~Copyable,
