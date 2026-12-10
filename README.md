@@ -1,7 +1,29 @@
 # contramap
 
-Use this package when you need to read a value out of a source you only borrow, such as a noncopyable owner or a scoped `Span`, so the caller keeps the source and can project from it again. Start from `Contramap`. When the transformation should take ownership of its input, or produce a nonescapable result tied to that input, use map instead.
+Use this package when you need to read a value out of a source you only borrow, such as a noncopyable owner or a scoped Span, so the caller keeps the source and can project from it again.
+
+Class: atom.
+
+## Products
+
+- `Contramap` (library)
+- `Contramap Test Support` (library)
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### Contramap
+
+- `Contramap` (struct)
 
 ## Laws
 
-- Every call runs `project` again. Nothing is cached, so two calls on the same source return two separately produced results.
+- `Contramap.Laws.agreement(_:on:)`
+- `Contramap.Laws.recomputation(_:on:)`
