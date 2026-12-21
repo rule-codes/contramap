@@ -4,6 +4,14 @@ Use this package when you need to read a value out of a source you only borrow, 
 
 Class: atom.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/contramap", branch: "main")`
+- `.product(name: "Contramap", package: "contramap")`
+- `.product(name: "Contramap Test Support", package: "contramap")`
+
 ## Products
 
 - `Contramap` (library)
@@ -22,6 +30,10 @@ Class: atom.
 ### Contramap
 
 - `Contramap` (struct)
+
+### Contramap_Test_Support
+
+- `Contramap.Laws` (enum)
 
 ## Laws
 
