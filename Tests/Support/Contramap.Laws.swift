@@ -2,7 +2,6 @@ public import Contramap
 
 extension Contramap where Source: ~Copyable & ~Escapable, Target: ~Copyable {
 
-    @frozen
     public enum Laws {}
 }
 
